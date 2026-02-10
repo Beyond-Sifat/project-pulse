@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "../../context/AuthContext";
 
 export default function RegisterPage() {
     const [name, setName] = useState("");
@@ -14,6 +15,7 @@ export default function RegisterPage() {
     const [error, setError] = useState("");
 
     const router = useRouter();
+    const { login } = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -47,9 +49,20 @@ export default function RegisterPage() {
                 return;
             }
 
-            // Success - redirect to login
-            alert("Registration successful! Please login.");
-            router.push("/login");
+            // Success - automatically log in the user after registration
+            login({
+                ...data.user,
+                token: data.token
+            });
+            
+            // Redirect based on user role
+            if (data.user.role === "admin") {
+                router.push("/dashboard/admin");
+            } else if (data.user.role === "employee") {
+                router.push("/dashboard/employee");
+            } else {
+                router.push("/dashboard/client");
+            }
         } catch (err) {
             console.error(err);
             setError("Something went wrong. Please try again.");

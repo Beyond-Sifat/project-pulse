@@ -51,7 +51,19 @@ export async function POST(req, res) {
 
         await newUser.save();
 
+        // Create JWT token for the newly registered user
+        const token = jwt.sign(
+            {
+                id: newUser._id,
+                role: newUser.role,
+                email: newUser.email,
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "7d" }
+        );
+
         return NextResponse.json({
+            token,
             message: "User registered successfully",
             user: {
                 id: newUser._id,

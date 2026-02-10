@@ -29,8 +29,11 @@ export default function LoginPage() {
                 return;
             }
 
-            // Save user in AuthContext
-            login(data.user);
+            // Save user in AuthContext along with the token
+            login({
+                ...data.user,
+                token: data.token
+            });
 
             // Role-based redirect
             if (data.user.role === "admin") {
