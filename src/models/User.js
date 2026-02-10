@@ -25,4 +25,5 @@ const userSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// Ensure the model is properly exported
 export default mongoose.models.User || mongoose.model("User", userSchema);
