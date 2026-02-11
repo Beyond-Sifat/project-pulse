@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
+// import { useAuth } from "../../context/AuthContext";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -81,7 +82,7 @@ export default function LoginPage() {
                 <button  className="w-full bg-slate-900 text-white py-2 rounded-md hover:bg-slate-800" type="submit">Login</button>
                 
                 <div className="mt-4 text-center text-sm">
-                    <span className="text-gray-600">Don't have an account? </span>
+                    <span className="text-gray-600"> Don&apos;t have an account?{" "} </span>
                     <a href="/register" className="text-blue-600 hover:underline">
                         Register here
                     </a>
