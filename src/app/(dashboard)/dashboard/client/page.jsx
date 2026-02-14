@@ -166,7 +166,7 @@ export default function ClientDashboard() {
           </div>
         </div>
         
-        <SearchFilter 
+        <SearchFilter
           onSearch={handleSearch}
           onFilter={handleFilter}
         />

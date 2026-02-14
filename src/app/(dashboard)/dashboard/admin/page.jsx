@@ -27,7 +27,6 @@ export default function AdminDashboard() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [projectToDelete, setProjectToDelete] = useState(null);
 
-  // Pagination and filtering state
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
@@ -163,36 +162,35 @@ export default function AdminDashboard() {
 
   const [isDeleting, setIsDeleting] = useState(false);
 
-const handleDelete = async (id) => {
-  if (!id) return;
+  const handleDelete = async (id) => {
+    if (!id) return;
 
-  try {
-    setIsDeleting(true);
+    try {
+      setIsDeleting(true);
 
-    const { data, error: apiError } = await apiCall(`/api/projects/${id}`, {
-      method: "DELETE"
-    });
+      const { data, error: apiError } = await apiCall(`/api/projects/${id}`, {
+        method: "DELETE"
+      });
 
-    if (apiError) {
-      throw new Error(apiError);
+      if (apiError) {
+        throw new Error(apiError);
+      }
+
+
+      setProjects(prev => prev.filter(p => p._id !== id));
+
+      setShowDeleteModal(false);
+      setProjectToDelete(null);
+
+      success("Project deleted successfully");
+
+    } catch (err) {
+      console.error(err);
+      error(err.message || "Delete failed");
+    } finally {
+      setIsDeleting(false);
     }
-
-    // ✅ remove from UI
-    setProjects(prev => prev.filter(p => p._id !== id));
-
-    // ✅ close modal
-    setShowDeleteModal(false);
-    setProjectToDelete(null);
-
-    success("Project deleted successfully");
-
-  } catch (err) {
-    console.error(err);
-    error(err.message || "Delete failed");
-  } finally {
-    setIsDeleting(false);
-  }
-};
+  };
 
 
 
@@ -394,18 +392,18 @@ const handleDelete = async (id) => {
 
       {/* Delete Confirmation Modal */}
       <ConfirmationModal
-  isOpen={showDeleteModal}
-  onClose={() => {
-    setShowDeleteModal(false);
-    setProjectToDelete(null);
-  }}
-  onConfirm={() => handleDelete(projectToDelete)}
-  isDeleting={isDeleting}
-  title="Delete Project"
-  message="Are you sure you want to delete this project? This action cannot be undone."
-  confirmText="Delete"
-  confirmButtonClass="bg-red-600 hover:bg-red-700"
-/>
+        isOpen={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false);
+          setProjectToDelete(null);
+        }}
+        onConfirm={() => handleDelete(projectToDelete)}
+        isDeleting={isDeleting}
+        title="Delete Project"
+        message="Are you sure you want to delete this project? This action cannot be undone."
+        confirmText="Delete"
+        confirmButtonClass="bg-red-600 hover:bg-red-700"
+      />
 
     </div>
   );

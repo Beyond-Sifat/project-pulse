@@ -98,7 +98,7 @@ export default function DashboardLayout({ children }) {
             <div className="bg-blue-500 text-white p-2 rounded-lg mr-3">
               <FaProjectDiagram className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-bold text-gray-800">ProjectPulse</h1>
+            <Link href="/" className="text-xl font-bold text-gray-800">ProjectPulse</Link>
           </div>
           <button
             className="lg:hidden text-gray-500 hover:text-gray-700"
