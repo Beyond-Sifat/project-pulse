@@ -1,36 +1,186 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ProjectPulse - Project Management System
 
-## Getting Started
+A full-stack project management application built with Next.js 14, React 18, MongoDB, and JWT authentication.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🔐 Authentication & Authorization
+- JWT-based authentication
+- Role-based access control (Admin, Employee, Client)
+- Protected routes and dashboard access
+- User profile management
+
+### 📁 Project Management
+- Full CRUD operations for projects
+- Role-based project visibility
+- Project assignment to employees
+- Status tracking (pending, in-progress, completed)
+- Priority levels (low, medium, high)
+- Deadline management
+
+### 🔍 Advanced Features
+- **Search**: Case-insensitive project title search
+- **Filter**: By status, priority, and assigned employee
+- **Sort**: By creation date, deadline, priority
+- **Pagination**: Configurable items per page (5/10/20)
+
+### 📊 Analytics Dashboard
+- Project statistics and metrics
+- Pie charts for status distribution
+- Bar charts for priority analysis
+- Completion rate tracking
+
+### 👥 Role-Based Functionality
+
+**Admin:**
+- Create, read, update, delete projects
+- Assign projects to employees
+- View all projects and analytics
+- Manage user profiles
+
+**Employee:**
+- View assigned projects
+- Update project status
+- Search and filter assigned projects
+
+**Client:**
+- View projects created for them
+- Read-only access
+- Track project progress
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 14 (App Router), React 18, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: MongoDB with Mongoose
+- **Authentication**: JWT, bcryptjs
+- **Charts**: Recharts
+- **UI Components**: React Icons, Custom Components
+- **State Management**: React Context API
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── (dashboardLayout)/          # Protected dashboard layout
+│   │   ├── dashboard/
+│   │   │   ├── admin/              # Admin dashboard
+│   │   │   ├── employee/           # Employee dashboard
+│   │   │   ├── client/             # Client dashboard
+│   │   │   └── profile/            # User profile page
+│   │   └── layout.jsx              # Dashboard layout with navigation
+│   ├── api/                        # API routes
+│   │   ├── analytics/              # Analytics endpoints
+│   │   ├── auth/                   # Authentication endpoints
+│   │   ├── profile/                # Profile endpoints
+│   │   └── projects/               # Project CRUD endpoints
+│   └── (publicLayout)/             # Public pages (login, register)
+├── components/
+│   ├── charts/                     # Chart components
+│   ├── modals/                     # Modal components
+│   └── ui/                         # UI components
+├── context/                        # React context providers
+├── lib/                            # Utility functions and middleware
+├── models/                         # Mongoose models
+└── utils/                          # Helper functions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js 18+
+- MongoDB database
+- npm or yarn
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd project-pulse
+```
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies:
+```bash
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Set up environment variables:
+Create a `.env.local` file with:
+```env
+MONGO_URL=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+PORT=3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Run the development server:
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔧 API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Authentication
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+
+### Projects
+- `GET /api/projects` - List projects (with search, filter, pagination)
+- `POST /api/projects` - Create project (admin only)
+- `GET /api/projects/[id]` - Get single project
+- `PUT /api/projects/[id]` - Update project
+- `DELETE /api/projects/[id]` - Delete project (admin only)
+
+### Profile
+- `GET /api/profile` - Get user profile
+- `PUT /api/profile` - Update user profile/password
+
+### Analytics
+- `GET /api/analytics/projects` - Project analytics (admin only)
+
+## 🎨 UI Components
+
+- **ProjectCard**: Display project information with actions
+- **ProjectForm**: Create/update project form with validation
+- **SearchFilter**: Search and filter controls
+- **Pagination**: Pagination component with page size options
+- **LoadingSkeleton**: Loading state placeholders
+- **ConfirmationModal**: Delete confirmation dialogs
+- **Toast**: Notification system
+
+## 🔒 Security Features
+
+- JWT token authentication
+- Role-based route protection
+- Password hashing with bcrypt
+- Input validation and sanitization
+- Protected API endpoints
+- Secure password updates
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Responsive grid layouts
+- Adaptive navigation sidebar
+- Touch-friendly controls
+- Cross-device compatibility
+
+## 🎯 Future Enhancements
+
+- Real-time notifications
+- File upload functionality
+- Project comments and discussions
+- Team collaboration features
+- Advanced reporting
+- Mobile app version
+
+## 📄 License
+
+This project is proprietary and confidential.
+
+## 🤝 Contributing
+
+Please contact the project maintainers for contribution guidelines.
